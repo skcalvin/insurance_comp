@@ -89,21 +89,31 @@ X_reg_train, X_reg_val, y_reg_train, y_reg_val = train_test_split(
 )
 
 xgb_reg = XGBRegressor(
-    n_estimators=1000,
+    n_estimators=500,
     learning_rate=0.05,
-    max_depth=10,
-    subsample=0.9,
-    colsample_bytree=0.9,
+    max_depth=8,
+    subsample=0.8,
+    colsample_bytree=0.8,
     random_state=42,
     n_jobs=-1,
+    reg_lambda=2.0,
+    reg_alpha=0.5
 )
 xgb_reg.fit(X_reg_train, y_reg_train)
-y_reg_pred = xgb_reg.predict(X_reg_val)
+
+# Predictions on both splits
+y_reg_train_pred = xgb_reg.predict(X_reg_train)
+y_reg_val_pred = xgb_reg.predict(X_reg_val)
 
 print("\nStage 2 — XGBoost Regressor (non-zero claims):")
-print(f"  MAE  : {mean_absolute_error(y_reg_val, y_reg_pred):.4f}")
-print(f"  RMSE : {np.sqrt(mean_squared_error(y_reg_val, y_reg_pred)):.4f}")
-print(f"  R²   : {r2_score(y_reg_val, y_reg_pred):.4f}")
+print("  Training performance:")
+print(f"    MAE  : {mean_absolute_error(y_reg_train, y_reg_train_pred):.4f}")
+print(f"    RMSE : {np.sqrt(mean_squared_error(y_reg_train, y_reg_train_pred)):.4f}")
+print(f"    R²   : {r2_score(y_reg_train, y_reg_train_pred):.4f}")
+print("  Validation performance:")
+print(f"    MAE  : {mean_absolute_error(y_reg_val, y_reg_val_pred):.4f}")
+print(f"    RMSE : {np.sqrt(mean_squared_error(y_reg_val, y_reg_val_pred)):.4f}")
+print(f"    R²   : {r2_score(y_reg_val, y_reg_val_pred):.4f}")
 
 
 # -------------------------------
@@ -175,7 +185,7 @@ submission = pd.DataFrame({
     "rowIndex": test_df.index,
     "ClaimAmount": preds
 })
-submission.to_csv("trial_2_submission.csv", index=False)
-print("\n✅ trial_2_submission.csv saved successfully.")
+submission.to_csv("1_4_3.csv", index=False)
+print("\n✅ 1_4_3.csv saved successfully.")
 print(f"Average predicted claim amount: {submission['ClaimAmount'].mean():.4f}")
 

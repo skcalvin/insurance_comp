@@ -161,7 +161,7 @@ submission = pd.DataFrame({
     "rowIndex": test_df.index,
     "ClaimAmount": preds
 })
-submission.to_csv("trial_1_submission.csv", index=False)
-print("\n✅ trial_1_submission.csv saved successfully with rowIndex.")
+submission.to_csv("1_4_2.csv", index=False)
+print("\n✅ 1_4_2.csv saved successfully.")
 print(f"Average predicted claim amount: {submission['ClaimAmount'].mean():.4f}")
 print(f"Total predicted claims: {(submission['ClaimAmount'] > 0).sum()}/{len(submission)}")
